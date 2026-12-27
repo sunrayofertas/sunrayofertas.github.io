@@ -25,4 +25,16 @@ function render(){document.getElementById("nav").innerHTML=CATS.map(c=>`<button 
 const list=P.filter(p=>cur=="Ofertas"||p[0]==cur);
 document.getElementById("grid").innerHTML=(list.length?list.map(p=>`<article class="card"><img src="${p[4]}" alt="${p[1]}"><div class="b"><span class="cat">${p[0]}${SUB[p[0]]?" · "+SUB[p[0]].split(" · ")[0]:""}</span><strong>${p[1]}</strong><span class="price">${p[2]}</span><span class="store">${p[3]}</span><a class="btn" href="${p[5]}" target="_blank" rel="noopener">Ver oferta</a></div></article>`).join(""):`<p style="grid-column:1/-1;text-align:center;padding:30px">Em breve nesta categoria. ${SUB[cur]||""}</p>`);}
 render();
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a.btn'); if(!a) return;
+ var href=a.getAttribute('href')||'';
+ if(/Android/i.test(navigator.userAgent) && href.indexOf('mercadolivre.com.br')>-1){
+  e.preventDefault();
+  var inner='meli://in-app-browser/?url='+encodeURIComponent(href);
+  var intent='intent://in-app-browser/?url='+encodeURIComponent(href)+'#Intent;scheme=meli;package=com.mercadolibre;S.browser_fallback_url='+encodeURIComponent(href)+';end';
+  window.location.href=intent;
+ }
+});
+</script>
+</body></html>
